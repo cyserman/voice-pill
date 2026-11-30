@@ -35,7 +35,7 @@ except ImportError:
 
 SOCK_PATH = "/tmp/voicepill.sock"
 LOCK_PATH = "/tmp/voicepill.lock"
-BASE_DIR = os.path.expanduser("~/voice-pill")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE_DIR, "models")
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
 
