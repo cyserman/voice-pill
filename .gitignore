@@ -1,0 +1,26 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets & Local User Configuration
+.env
+config.json
+
+# Model weights (Kokoro / Whisper binaries)
+models/*.onnx
+models/*.bin
+models/*.pt
+
+# Linux IPC & Lock files
+*.sock
+*.lock
+/tmp/voicepill.*
+
+# OS files
+.DS_Store
+Thumbs.db
