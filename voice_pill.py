@@ -140,7 +140,7 @@ eventbox {
     background: transparent;
 }
 label#drag-handle {
-    color: rgba(212, 175, 55, 0.5);
+    color: rgba(212, 175, 55, 0.85);
     font-size: 14px;
     padding-left: 6px;
     padding-right: 2px;
@@ -170,10 +170,18 @@ button#rec-btn {
     color: #FCA5A5;
     border: 1.5px solid #EF4444;
 }
+button#rec-btn:hover {
+    background: rgba(239, 68, 68, 0.45);
+    color: #FFFFFF;
+}
 button#rec-btn.recording {
     background: #DC2626;
     color: #FFFFFF;
     border: 1.5px solid #FCA5A5;
+}
+button#rec-btn.recording:hover {
+    background: #B91C1C;
+    color: #FFFFFF;
 }
 button#tts-btn {
     background: rgba(56, 189, 248, 0.22);
@@ -210,10 +218,18 @@ button#ai-on {
     color: #121216;
     border: 1.5px solid #F8E29E;
 }
+button#ai-on:hover {
+    background: #E5C454;
+    color: #121216;
+}
 button#ai-off {
-    background: rgba(255, 255, 255, 0.08);
-    color: #888;
-    border: 1px solid #444;
+    background: rgba(255, 255, 255, 0.12);
+    color: #D4D4D8;
+    border: 1.5px solid #71717A;
+}
+button#ai-off:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
 }
 """
 
