@@ -7,7 +7,7 @@ echo "=== Installing Voice Pill ==="
 # 1. System packages
 echo "[1/4] Installing system dependencies (sudo apt)..."
 sudo apt update
-sudo apt install -y portaudio19-dev xclip xdotool python3-gi gir1.2-gtk-3.0 netcat-openbsd wget
+sudo apt install -y portaudio19-dev xclip xdotool python3-gi gir1.2-gtk-3.0 gir1.2-atspi-2.0 python3-pynput netcat-openbsd wget
 
 # 2. Virtual environment
 echo "[2/4] Setting up Python virtual environment..."
@@ -15,7 +15,7 @@ if [ ! -d "$DIR/venv" ]; then
     python3 -m venv --system-site-packages "$DIR/venv"
 fi
 "$DIR/venv/bin/pip" install --upgrade pip
-"$DIR/venv/bin/pip" install faster-whisper kokoro-onnx sounddevice numpy requests
+"$DIR/venv/bin/pip" install faster-whisper kokoro-onnx sounddevice numpy requests pynput
 
 # 3. Model downloads
 echo "[3/4] Downloading Kokoro TTS models..."

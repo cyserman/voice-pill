@@ -1,0 +1,89 @@
+
+Voice Pill
+---
+
+### What Has Been Set Up
+
+1. **Movable & Drag-Anywhere**:
+   * Grab the pill anywhere (or by the `⋮⋮` handle) with your mouse and drag it to wherever you want—across either monitor.
+   * It automatically saves its position to `config.json`, so when you restart, it opens right where you docked it.
+2. **Always-On Floating Pill**:
+   * Stays on screen as a compact floating widget displaying `🎙️ Ready`.
+   * When dictating, it switches to `🔴 Listening...` with a red active indicator.
+   * When done, it shows `✓ [preview]` for 2.5 seconds and smoothly returns to `🎙️ Ready`.
+   * You can also click the **`● Rec / ■ Stop`** and **`✨ AI`** buttons directly on the pill.
+3. **Global Hotkeys (Configured in Cinnamon)**:
+   * **`Alt + X`**: **Toggle Dictate** (press once to speak, press again to finish and paste).
+   * **`Alt + R`**: **Read Selected Text** aloud via Kokoro TTS.
+4. **Shell / Desktop Launcher**:
+   * A startup wrapper has been created at [~/voice-pill/start.sh](file:///home/cyserman/voice-pill/start.sh).
+   * A desktop application entry is created at `~/.local/share/applications/voice-pill.desktop`, so **Voice Pill** now appears in your Linux Mint Start Menu under **Accessories / Sound & Video**!
+
+---
+
+### How to Start It
+
+Run this command in a terminal or put it in any shell launcher / startup script:
+```bash
+~/voice-pill/start.sh
+```
+
+---
+
+# 📋 Voice Pill Cheat Sheet
+
+### ⌨️ Hotkeys & Controls
+
+| Action | Shortcut / Click | Description |
+| :--- | :--- | :--- |
+| **Start/Stop Dictate** | **`Alt + X`** *(or click `● Rec`)* | Click your text cursor into any app, hit `Alt+X`, speak, and hit `Alt+X` again to polish & paste. |
+| **Read Selection** | **`Alt + R`** | Highlight any text on screen with your mouse, hit `Alt+R` to read aloud in Kokoro voice. |
+| **Move / Dock** | **Click & Drag** | Hold left-click anywhere on the pill or `⋮⋮` handle to drag anywhere on screen. |
+| **Toggle AI Mode** | Click **`✨ AI: ON`** | Switches between Gemini 2.5 Flash cleanup and raw verbatim Whisper transcript. |
+| **Emergency Stop** | Click **`■ Stop`** | Instantly silences TTS audio or cancels active recording. |
+
+---
+
+### 🚀 Shell Launchers & Auto-Start
+
+* **Command to run manually**:
+  ```bash
+  ~/voice-pill/start.sh
+  ```
+* **Desktop Launcher**: Search **"Voice Pill"** in your Mint / Cinnamon Start Menu. You can right-click it there to **"Add to panel"** or **"Add to desktop"**.
+* **Launch on Login (Auto-Start)**:
+  Open **Startup Applications** in Linux Mint &rarr; Click **+** (Add Custom Command) &rarr; Set command to `/home/cyserman/voice-pill/start.sh`.
+
+---
+
+### ⚙️ Useful One-Line CLI Triggers
+
+You can trigger Voice Pill from scripts, stream decks, or mouse button macros:
+```bash
+# Dictate Toggle
+echo DICTATE | nc -U -w 1 /tmp/voicepill.sock
+
+# Read Highlighted Text
+echo READ | nc -U -w 1 /tmp/voicepill.sock
+
+# Stop Speaking or Recording
+echo STOP | nc -U -w 1 /tmp/voicepill.sock
+```
+
+---
+
+### 🛠️ Config File (`~/voice-pill/config.json`)
+
+Settings update automatically when you toggle buttons or drag the window, but you can inspect or tweak them anytime:
+```json
+{
+  "always_on": true,
+  "ai_cleanup": true,
+  "ai_model": "google/gemini-2.5-flash",
+  "whisper_model": "small.en",
+  "tts_voice": "af_heart",
+  "tts_speed": 1.1,
+  "pos_x": 1920,
+  "pos_y": 60
+}
+```
